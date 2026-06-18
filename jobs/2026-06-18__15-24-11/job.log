@@ -1,0 +1,24 @@
+Skipping image OS validation for hb__log-report: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/Users/mac/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "/Users/mac/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 657, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/Users/mac/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 642, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/Users/mac/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker_unix.py", line 56, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "/Users/mac/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 432, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__matkhjj --project-directory /Users/mac/Desktop/log-report/environment -f /private/var/folders/bn/z3s3n7b97qsbfv6swvj3fn2r0000gn/T/tmpvfsgru2p/log-report__maTkHjJ-docker-compose-resources.json -f /Users/mac/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /private/var/folders/bn/z3s3n7b97qsbfv6swvj3fn2r0000gn/T/tmpp3fnhdbb/docker-compose-mounts.json cp main:/app/report.json jobs/2026-06-18__15-24-11/log-report__maTkHjJ/artifacts/app/report.json. Return code: 1. Stdout:  log-report__matkhjj-main-1 Copying log-report__matkhjj-main-1:/app/report.json to jobs/2026-06-18__15-24-11/log-report__maTkHjJ/artifacts/app/report.json
+Error response from daemon: Could not find the file /app/report.json in container 604332e8e342b198ed668cb9a15037dd767936a9d926b429f2e5106458ffe2db
+. Stderr: None. 
+Skipping image OS validation for hb__log-report: docker inspect returned 1
